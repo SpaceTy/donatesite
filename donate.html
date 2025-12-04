@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Support TYSMP - Donate</title>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Press Start 2P', monospace;
+      color: #ffffff;
+      overflow-x: hidden;
+      background-color: #000;
+      line-height: 1.6;
+    }
+
+    /* Starry Background */
+    .starry-background {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: black;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .star-container {
+      position: absolute;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transform-origin: center center;
+    }
+
+    .star {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      background-color: white;
+      border-radius: 50%;
+      transform-style: preserve-3d;
+      pointer-events: none;
+    }
+
+    /* Main Content */
+    .content-wrapper {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding: 40px 20px;
+    }
+
+    /* Radial gradient overlay */
+    .gradient-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(1200px 600px at 50% -10%, rgba(96,165,250,0.10), transparent),
+                  radial-gradient(800px 400px at 80% 20%, rgba(250,204,21,0.08), transparent);
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    header {
+      max-width: 900px;
+      margin: 0 auto 60px;
+      text-align: center;
+      position: relative;
+      z-index: 1;
+    }
+
+    h1 {
+      font-size: clamp(2rem, 5vw, 3rem);
+      color: #ffffff;
+      margin-bottom: 15px;
+      text-shadow: 0 0 10px rgba(96, 165, 250, 0.5);
+      letter-spacing: 0.05em;
+      animation: fadeIn 1s ease-out;
+    }
+
+    .subtitle {
+      font-size: clamp(0.6rem, 2vw, 0.9rem);
+      color: #93c5fd;
+    }
+
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      width: 100%;
+      position: relative;
+      z-index: 1;
+    }
+
+    /* Glass Panel */
+    .glass-panel {
+      background: rgba(255, 255, 255, 0.05);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 20px;
+      padding: 40px;
+      margin-bottom: 30px;
+      box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+      animation: slideUp 0.8s ease-out;
+    }
+
+    .cta-panel {
+      text-align: center;
+      padding: 50px 40px;
+      background: rgba(96, 165, 250, 0.1);
+      border: 2px solid rgba(96, 165, 250, 0.3);
+    letter-spacing: 0.02em;
+    }
+
+    h2 {
+      font-size: clamp(1.2rem, 3vw, 1.8rem);
+      color: #93c5fd;
+      margin-bottom: 25px;
+      letter-spacing: 0.03em;
+    }
+
+    h3 {
+      font-size: clamp(0.9rem, 2.5vw, 1.2rem);
+      color: #fcd34d;
+      margin-bottom: 20px;
+      letter-spacing: 0.03em;
+    }
+
+    p, li {
+      font-size: clamp(0.6rem, 1.8vw, 0.8rem);
+      line-height: 1.8;
+      color: #e5e5e5;
+      margin-bottom: 15px;
+    }
+
+    strong {
+      color: #93c5fd;
+    }
+
+    .perk-list {
+      list-style: none;
+      padding-left: 0;
+    }
+
+    .perk-list li {
+      padding-left: 30px;
+      position: relative;
+      margin-bottom: 20px;
+    }
+
+    .perk-list li:before {
+      content: "►";
+      position: absolute;
+      left: 0;
+      color: #4ade80;
+      font-size: 0.8em;
+    }
+
+    /* Milestones */
+    .milestones {
+      margin-top: 30px;
+    }
+
+    .milestone {
+      background: rgba(255, 255, 255, 0.03);
+      border-left: 4px solid rgba(74, 222, 128, 0.5);
+      padding: 20px;
+      margin-bottom: 15px;
+      border-radius: 10px;
+      transition: all 0.3s ease;
+    }
+
+    .milestone:hover {
+      background: rgba(255, 255, 255, 0.05);
+      transform: translateX(5px);
+    }
+
+    .milestone.achieved {
+      border-left-color: #4ade80;
+      background: rgba(74, 222, 128, 0.1);
+    }
+
+    .milestone.not-achieved {
+      border-left-color: #94a3b8;
+    }
+
+    .milestone-amount {
+      color: #fcd34d;
+      font-size: clamp(0.8rem, 2vw, 1rem);
+      margin-bottom: 10px;
+    }
+
+    .milestone-desc {
+      color: #d1d5db;
+      font-size: clamp(0.6rem, 1.6vw, 0.75rem);
+    }
+
+    .achievement-badge {
+      display: inline-block;
+      background: #4ade80;
+      color: #000;
+      padding: 5px 12px;
+      border-radius: 8px;
+      font-size: clamp(0.5rem, 1.5vw, 0.6rem);
+      margin-left: 10px;
+      animation: pulse 2s infinite;
+    }
+
+    /* CTA Button */
+    .kofi-button {
+      display: inline-block;
+      background: linear-gradient(135deg, #60a5fa 0%, #3b82f6 100%);
+      color: white;
+      padding: 20px 40px;
+      border-radius: 12px;
+      text-decoration: none;
+      font-size: clamp(0.8rem, 2vw, 1rem);
+      font-weight: bold;
+      box-shadow: 0 10px 30px rgba(96, 165, 250, 0.4);
+      transition: all 0.3s ease;
+      border: 2px solid rgba(255, 255, 255, 0.2);
+      letter-spacing: 0.05em;
+      margin-top: 20px;
+    }
+
+    .kofi-button:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 15px 40px rgba(96, 165, 250, 0.6);
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+    }
+
+    .kofi-button:active {
+      transform: translateY(-1px);
+    }
+
+    /* Footer */
+    footer {
+      max-width: 900px;
+      margin: 40px auto 0;
+      text-align: center;
+      color: #94a3b8;
+      font-size: clamp(0.5rem, 1.5vw, 0.65rem);
+      position: relative;
+      z-index: 1;
+      padding-bottom: 20px;
+    }
+
+    /* Animations */
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideUp {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% {
+        opacity: 1;
+      }
+      50% {
+        opacity: 0.8;
+      }
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 640px) {
+      .glass-panel {
+        padding: 25px;
+        border-radius: 15px;
+      }
+
+      .perk-list li {
+        padding-left: 25px;
+      }
+
+      .kofi-button {
+        padding: 15px 30px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Starry Background -->
+  <div class="starry-background">
+    <div class="star-container" id="starContainer"></div>
+  </div>
+
+  <!-- Gradient Overlay -->
+  <div class="gradient-overlay"></div>
+
+  <!-- Main Content -->
+  <div class="content-wrapper">
+    <header>
+      <h1>SUPPORT TYSMP</h1>
+      <p class="subtitle">Help Keep Our Server Running</p>
+    </header>
+
+    <main>
+      <!-- Main CTA Panel -->
+      <div class="glass-panel cta-panel">
+        <h2>Donate on Ko-fi</h2>
+        <p>Your support helps the server remain without lag!</p>
+        <a href="https://ko-fi.com/tysmp" class="kofi-button" target="_blank" rel="noopener noreferrer">
+          ☕ SUPPORT US ON KO-FI
+        </a>
+      </div>
+
+      <!-- Perks Panel -->
+      <div class="glass-panel">
+        <h2>Donation Perks</h2>
+        <ul class="perk-list">
+          <li>
+            <strong>Monthly Members ($2/month):</strong> Get access to our creative server where you can design collaborative builds!
+            <em>Note: You need to be approved by the majority of people already on the creative server to join. No refunds.</em>
+            <strong>You can pick an ingame username color</strong>
+          </li>
+          <li>
+            <strong>Any Donation Over $1:</strong> Receive a custom Discord role for one month! You can pick the color and name
+            (within reason).
+          </li>
+        </ul>
+      </div>
+
+      <!-- Milestones Panel -->
+      <div class="glass-panel">
+        <h2>Community Goals</h2>
+        <p>Help us reach these milestones to unlock server upgrades!</p>
+
+        <div class="milestones">
+          <div class="milestone achieved">
+            <div class="milestone-amount">
+              $4/month
+              <span class="achievement-badge">✓ ACHIEVED</span>
+            </div>
+            <div class="milestone-desc">Creative server is now open!</div>
+          </div>
+
+          <div class="milestone not-achieved">
+            <div class="milestone-amount">$10/month</div>
+            <div class="milestone-desc">Main server gets better specs</div>
+          </div>
+
+          <div class="milestone not-achieved">
+            <div class="milestone-amount">$22/month</div>
+            <div class="milestone-desc">Another spec upgrade for even better performance</div>
+          </div>
+        </div>
+      </div>
+ 
+    </main>
+
+    <footer>
+      &copy; <span id="year"></span> TYSMP · All rights reserved
+    </footer>
+  </div>
+
+  <script>
+    // Generate starry background
+    function generateStars() {
+      const container = document.getElementById('starContainer');
+      const starCount = 300;
+      const stars = [];
+
+      const spaceSize = {
+        width: window.innerWidth * 1.5,
+        height: window.innerHeight * 1.5,
+        depth: 2000
+      };
+
+      for (let i = 0; i < starCount; i++) {
+        const star = document.createElement('div');
+        star.className = 'star';
+
+        const x = (Math.random() * spaceSize.width) - (spaceSize.width / 2);
+        const y = (Math.random() * spaceSize.height) - (spaceSize.height / 2);
+        const z = (Math.random() * -spaceSize.depth);
+
+        const zRatio = Math.abs(z / spaceSize.depth);
+        const size = 1 + (2 * (1 - zRatio));
+        const opacity = 0.2 + (0.8 * (1 - zRatio));
+
+        star.style.transform = `translate3d(${x}px, ${y}px, ${z}px)`;
+        star.style.opacity = opacity;
+        star.style.width = size + 'px';
+        star.style.height = size + 'px';
+
+        container.appendChild(star);
+        stars.push({ element: star, x, y, z });
+      }
+
+      return stars;
+    }
+
+    // Mouse parallax effect
+    let rotation = { x: 0, y: 0 };
+    let targetRotation = { x: 0, y: 0 };
+
+    function updateRotation() {
+      rotation.x += (targetRotation.x - rotation.x) * 0.1;
+      rotation.y += (targetRotation.y - rotation.y) * 0.1;
+
+      const container = document.getElementById('starContainer');
+      container.style.transform = `perspective(1000px) rotateX(${rotation.x}deg) rotateY(${rotation.y}deg)`;
+
+      requestAnimationFrame(updateRotation);
+    }
+
+    document.addEventListener('mousemove', (event) => {
+      const { clientX, clientY } = event;
+      const { innerWidth, innerHeight } = window;
+
+      targetRotation.y = ((clientX / innerWidth) - 0.5) * 40;
+      targetRotation.x = ((clientY / innerHeight) - 0.5) * -40;
+    });
+
+    // Initialize
+    generateStars();
+    updateRotation();
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // Regenerate stars on window resize
+    window.addEventListener('resize', () => {
+      const container = document.getElementById('starContainer');
+      container.innerHTML = '';
+      generateStars();
+    });
+  </script>
+</body>
+</html>
